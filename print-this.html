@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Code Submission</title>
+    <style>
+        body { font-family: monospace; padding: 20px; line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 15px; border: 1px solid #ddd; white-space: pre-wrap; word-wrap: break-word; }
+        h2 { color: #333; border-bottom: 2px solid #667eea; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Store Rating System - Code Files</h1>
+    
+    <h2>index.html</h2>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Store Rating System&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;h1&gt;Store Rating System&lt;/h1&gt;
+        
+        &lt;!-- Auth Section --&gt;
+        &lt;div id="authSection"&gt;
+            &lt;div class="auth-tabs"&gt;
+                &lt;button class="tab-btn active" onclick="showLogin()"&gt;Login&lt;/button&gt;
+                &lt;button class="tab-btn" onclick="showSignup()"&gt;Sign Up&lt;/button&gt;
+            &lt;/div&gt;
+            
+            &lt;!-- Login Form --&gt;
+            &lt;form id="loginForm" class="auth-form"&gt;
+                &lt;h2&gt;Login&lt;/h2&gt;
+                &lt;input type="email" id="loginEmail" placeholder="Email" required&gt;
+                &lt;input type="password" id="loginPassword" placeholder="Password" required&gt;
+                &lt;button type="submit"&gt;Login&lt;/button&gt;
+            &lt;/form&gt;
+            
+            &lt;!-- Signup Form --&gt;
+            &lt;form id="signupForm" class="auth-form hidden"&gt;
+                &lt;h2&gt;Sign Up&lt;/h2&gt;
+                &lt;input type="text" id="signupName" placeholder="Name (20-80 chars)" required minlength="20" maxlength="80"&gt;
+                &lt;input type="email" id="signupEmail" placeholder="Email" required&gt;
+                &lt;input type="password" id="signupPassword" placeholder="Password (8-15 chars, 1 uppercase, 1 special)" required minlength="8" maxlength="15"&gt;
+                &lt;input type="text" id="signupAddress" placeholder="Address (Max 400 chars)" required maxlength="400"&gt;
+                &lt;select id="signupRole" required&gt;
+                    &lt;option value=""&gt;Select Role&lt;/option&gt;
+                    &lt;option value="admin"&gt;System Administrator&lt;/option&gt;
+                    &lt;option value="user"&gt;Normal User&lt;/option&gt;
+                    &lt;option value="owner"&gt;Store Owner&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;button type="submit"&gt;Sign Up&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Dashboard Section --&gt;
+        &lt;div id="dashboardSection" class="hidden"&gt;
+            &lt;div class="user-info"&gt;
+                &lt;span id="userName"&gt;&lt;/span&gt;
+                &lt;button onclick="logout()"&gt;Logout&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Admin Panel --&gt;
+            &lt;div id="adminPanel" class="hidden"&gt;
+                &lt;h2&gt;Admin Dashboard&lt;/h2&gt;
+                &lt;button onclick="showAddStoreForm()"&gt;Add New Store&lt;/button&gt;
+                &lt;div id="addStoreForm" class="hidden"&gt;
+                    &lt;input type="text" id="storeName" placeholder="Store Name"&gt;
+                    &lt;input type="email" id="storeEmail" placeholder="Store Email"&gt;
+                    &lt;input type="text" id="storeAddress" placeholder="Store Address"&gt;
+                    &lt;input type="password" id="storePassword" placeholder="Store Password"&gt;
+                    &lt;button onclick="addStore()"&gt;Submit&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div id="adminStoreList"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- User Panel --&gt;
+            &lt;div id="userPanel" class="hidden"&gt;
+                &lt;h2&gt;Available Stores&lt;/h2&gt;
+                &lt;div id="userStoreList"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Owner Panel --&gt;
+            &lt;div id="ownerPanel" class="hidden"&gt;
+                &lt;h2&gt;My Store Dashboard&lt;/h2&gt;
+                &lt;div id="ownerStoreInfo"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+    <button onclick="window.print()" style="position: fixed; top: 10px; right: 10px; padding: 10px 20px; background: #667eea; color: white; border: none; cursor: pointer; border-radius: 5px; font-size: 16px;">Print to PDF</button>
+</body>
+</html>

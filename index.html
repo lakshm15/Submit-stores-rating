@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Rating System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Store Rating System</h1>
+        
+        <!-- Auth Section -->
+        <div id="authSection">
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showLogin()">Login</button>
+                <button class="tab-btn" onclick="showSignup()">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <h2>Login</h2>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form hidden">
+                <h2>Sign Up</h2>
+                <input type="text" id="signupName" placeholder="Name (20-80 chars)" required minlength="20" maxlength="80">
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password (8-15 chars, 1 uppercase, 1 special)" required minlength="8" maxlength="15">
+                <input type="text" id="signupAddress" placeholder="Address (Max 400 chars)" required maxlength="400">
+                <select id="signupRole" required>
+                    <option value="">Select Role</option>
+                    <option value="admin">System Administrator</option>
+                    <option value="user">Normal User</option>
+                    <option value="owner">Store Owner</option>
+                </select>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="hidden">
+            <div class="user-info">
+                <span id="userName"></span>
+                <button onclick="logout()">Logout</button>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="adminPanel" class="hidden">
+                <h2>Admin Dashboard</h2>
+                <button onclick="showAddStoreForm()">Add New Store</button>
+                <div id="addStoreForm" class="hidden">
+                    <input type="text" id="storeName" placeholder="Store Name">
+                    <input type="email" id="storeEmail" placeholder="Store Email">
+                    <input type="text" id="storeAddress" placeholder="Store Address">
+                    <input type="password" id="storePassword" placeholder="Store Password">
+                    <button onclick="addStore()">Submit</button>
+                </div>
+                <div id="adminStoreList"></div>
+            </div>
+
+            <!-- User Panel -->
+            <div id="userPanel" class="hidden">
+                <h2>Available Stores</h2>
+                <div id="userStoreList"></div>
+            </div>
+
+            <!-- Owner Panel -->
+            <div id="ownerPanel" class="hidden">
+                <h2>My Store Dashboard</h2>
+                <div id="ownerStoreInfo"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
